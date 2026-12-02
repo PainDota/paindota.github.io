@@ -101,8 +101,8 @@ const proPackage = {
 
 const immortalPackage = {
   price: '$2800',
-  discountedPrice: '$1700',
-  priceOff: '$1100',
+  //discountedPrice: '$1700',
+  //priceOff: '$1100',
   features: [
       { text: 'Unlimited 1 Hour Sessions', href: EXCLUSIVES + '' },
       { text: 'Immortal Guarantee', href: EXCLUSIVES + '#leaderboard-guarantee' },
@@ -122,8 +122,8 @@ let mutatedImmortalPackage = null;
 
 const tenKPackage = {
   price: '$5300',
-  discountedPrice: '$4800',
-  priceOff: '$500',
+  //discountedPrice: '$4800',
+  //priceOff: '$500',
   features: [
       { text: 'Unlimited 1 Hour Sessions', href: EXCLUSIVES + '' },
       { text: 'Leaderboard Guarantee', href: EXCLUSIVES + '#leaderboard-guarantee' },
