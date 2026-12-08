@@ -101,8 +101,8 @@ const proPackage = {
 
 const immortalPackage = {
   price: '$2800',
-  //discountedPrice: '$1700',
-  //priceOff: '$1100',
+  discountedPrice: '$2000',
+  priceOff: '$800',
   features: [
       { text: 'Unlimited 1 Hour Sessions', href: EXCLUSIVES + '' },
       { text: 'Immortal Guarantee', href: EXCLUSIVES + '#leaderboard-guarantee' },
@@ -115,7 +115,7 @@ const immortalPackage = {
   tag: 'Unlimited Coaching Till Immortal',
   installmentPlan: true,
   upfrontPayment: true,
-  lastSlot: false,
+  lastSlot: true,
 };
 
 let mutatedImmortalPackage = null;
