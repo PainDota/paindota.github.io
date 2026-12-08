@@ -169,7 +169,7 @@ const monthlyPackage = {
   billingPeriod: '/ month',
   badge: '',
   features: [
-      { text: '1 Live Replay Analysis'},
+      { text: '1 On-Call Replay Analysis Session'},
       { text: '1 Recorded Replay Review' },
       { text: 'Personalized Improvement Document' },
       { text: 'Cancel anytime · No long-term commitment' }
