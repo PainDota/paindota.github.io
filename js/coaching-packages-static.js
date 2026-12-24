@@ -1,15 +1,21 @@
-function generateStaticPriceHTML(
-    price,
-    discountedPrice,
-    installmentPlan,
-    upfrontPayment,
-    lastSlot
-) {
-    const installmentText = installmentPlan
+function generateSaveTagHTML(pkg) {
+    return pkg.priceOff ? `<span class="badge bg-danger ms-2">SAVE ${pkg.priceOff}</span>` : '';
+}
+
+function generateTagsHTML(pkg) {
+    const newPlanText = pkg.newPlan
+        ? `<span class="badge bg-success ms-2 hero-animate">New Plan</span>`
+        : '';
+
+    const lastSlotText = pkg.lastSlot
+        ? `<span class="badge bg-danger ms-2 hero-animate">Last Slot Available</span>`
+        : '';
+
+    const installmentText = pkg.installmentPlan
         ? `<span class="badge bg-warning ms-2">Installments Available</span>`
         : '';
 
-        const upfrontText = upfrontPayment
+    const upfrontText = pkg.upfrontPayment
         ? `<span class="badge bg-primary ms-2"
                  data-bs-toggle="tooltip"
                  data-bs-placement="top"
@@ -19,14 +25,16 @@ function generateStaticPriceHTML(
            </span>`
         : '';
 
-    const lastSlotText = lastSlot
-        ? `<span class="badge bg-danger ms-2 hero-animate">Last Slot Available</span>`
-        : '';
-
     return `
+      ${newPlanText}
       ${lastSlotText}
       ${installmentText}
       ${upfrontText}
+    `;
+}
+
+function generateStaticPriceHTML(price, discountedPrice) {
+    return `
       <div class="coaching-card__price space-grotesk-notice">
         ${discountedPrice
             ? `${discountedPrice}<div class="original-price">${price}</div>`
@@ -48,7 +56,6 @@ function renderFeatureList(pkg) {
     }).join('');
 }
 
-// Function to populate the entry package
 function populateStaticCoachingEntry() {
     const entryColumn = document.getElementById('static-coaching-entry');
     if (!entryColumn) return;
@@ -60,9 +67,10 @@ function populateStaticCoachingEntry() {
         <div class="coaching-card">
             <div>
                 <h4 class="inter-heading-bold">Entry
-                ${entryPackage.priceOff ? `<span class="badge bg-danger ms-2">SAVE ${entryPackage.priceOff}</span>` : ''}
+                ${generateSaveTagHTML(entryPackage)}
                 </h4>
-                ${generateStaticPriceHTML(entryPackage.price, entryPackage.discountedPrice, entryPackage.installmentPlan, entryPackage.upfrontPayment, entryPackage.lastSlot)}
+                ${generateTagsHTML(entryPackage)}
+                ${generateStaticPriceHTML(entryPackage.price, entryPackage.discountedPrice)}
             </div>
             <ul class="inter-body-medium">
                 ${featuresList}
@@ -76,7 +84,6 @@ function populateStaticCoachingEntry() {
     `;
 }
 
-// Function to populate the basic package
 function populateStaticCoachingBasic() {
     const basicColumn = document.getElementById('static-coaching-basic');
     if (!basicColumn) return;
@@ -88,9 +95,10 @@ function populateStaticCoachingBasic() {
         <div class="coaching-card coaching-card--basic">
             <div>
                 <h4 class="inter-heading-bold">Basic
-                ${basicPackage.priceOff ? `<span class="badge bg-danger ms-2">SAVE ${basicPackage.priceOff}</span>` : ''}
+                ${generateSaveTagHTML(basicPackage)}
                 </h4>
-                ${generateStaticPriceHTML(basicPackage.price, basicPackage.discountedPrice, basicPackage.installmentPlan, basicPackage.upfrontPayment, basicPackage.lastSlot)}
+                ${generateTagsHTML(basicPackage)}
+                ${generateStaticPriceHTML(basicPackage.price, basicPackage.discountedPrice)}
             </div>
             <ul class="inter-body-medium">
                 ${featuresList}
@@ -104,7 +112,6 @@ function populateStaticCoachingBasic() {
     `;
 }
 
-// Function to populate the pro package
 function populateStaticCoachingPro() {
     const proColumn = document.getElementById('static-coaching-pro');
     if (!proColumn) return;
@@ -116,9 +123,10 @@ function populateStaticCoachingPro() {
         <div class="coaching-card coaching-card--pro">
             <div>
                 <h4 class="inter-heading-bold">Pro 
-                ${proPackage.priceOff ? `<span class="badge bg-danger ms-2">SAVE ${proPackage.priceOff}</span>` : ''}
+                ${generateSaveTagHTML(proPackage)}
                 </h4>
-                ${generateStaticPriceHTML(proPackage.price, proPackage.discountedPrice, proPackage.installmentPlan, proPackage.upfrontPayment, proPackage.lastSlot)}
+                ${generateTagsHTML(proPackage)}
+                ${generateStaticPriceHTML(proPackage.price, proPackage.discountedPrice)}
             </div>
             <ul class="inter-body-medium">
                 ${featuresList}
@@ -132,7 +140,6 @@ function populateStaticCoachingPro() {
     `;
 }
 
-// Function to populate the immortal package
 function populateStaticCoachingImmortal() {
     const immortalColumn = document.getElementById('static-coaching-immortal');
     if (!immortalColumn) return;
@@ -145,9 +152,10 @@ function populateStaticCoachingImmortal() {
         <div class="coaching-card immortal-card">
             <div>
                 <h4 class="inter-heading-bold">Immortal
-                ${immortalPackage.priceOff ? `<span class="badge bg-danger ms-2">SAVE ${immortalPackage.priceOff}</span>` : ''}
+                ${generateSaveTagHTML(immortalPackage)}
                 </h4>
-                ${generateStaticPriceHTML(immortalPackage.price, immortalPackage.discountedPrice, immortalPackage.installmentPlan, immortalPackage.upfrontPayment, immortalPackage.lastSlot)}
+                ${generateTagsHTML(immortalPackage)}
+                ${generateStaticPriceHTML(immortalPackage.price, immortalPackage.discountedPrice)}
             </div>
             <ul class="inter-body-medium">
                 ${featuresList}
@@ -172,9 +180,10 @@ function populateStaticCoachingTenK() {
         <div class="coaching-card immortal-plus-card">
             <div>
                 <h4 class="inter-heading-bold">Beyond Immortal
-                ${tenKPackage.priceOff ? `<span class="badge bg-danger ms-2">SAVE ${tenKPackage.priceOff}</span>` : ''}
+                ${generateSaveTagHTML(tenKPackage)}
                 </h4>
-                ${generateStaticPriceHTML(tenKPackage.price, tenKPackage.discountedPrice, tenKPackage.installmentPlan, tenKPackage.upfrontPayment, tenKPackage.lastSlot)}
+                ${generateTagsHTML(tenKPackage)}
+                ${generateStaticPriceHTML(tenKPackage.price, tenKPackage.discountedPrice)}
             </div>
             <ul class="inter-body-medium">
                 ${featuresList}
@@ -198,11 +207,10 @@ function populateStaticCoachingMonthly() {
         <h6 class="tag monthly-tag">${monthlyPackage.tag}</h6>
         <div class="coaching-card monthly-card">
             <div>
-                <h4 class="inter-heading-bold">${monthlyPackage.title}</h4>
-                <span class="badge bg-success hero-animate">New Plan</span>
-                <span class="badge bg-warning">${monthlyPackage.badge}</span>
+                <h4 class="inter-heading-bold">${monthlyPackage.title} ${generateSaveTagHTML(monthlyPackage)}</h4>
+                ${generateTagsHTML(monthlyPackage)}
                 <div class="d-flex align-items-baseline gap-1">
-                    ${generateStaticPriceHTML(monthlyPackage.price, undefined, monthlyPackage.installmentPlan, monthlyPackage.upfrontPayment, monthlyPackage.lastSlot)}
+                    ${generateStaticPriceHTML(monthlyPackage.price)}
                     <small>${monthlyPackage.billingPeriod}</small>
                 </div>
             </div>
@@ -229,9 +237,10 @@ function populateStaticDota2ImprovementCamp() {
         <h6 class="tag dota-2-improvement-camp-tag">${improvementCampPackage.tag}</h6>
         <div class="coaching-card dota-2-improvement-camp-card">
             <div>
-                <h4 class="inter-heading-bold">${improvementCampPackage.title}</h4>
+                <h4 class="inter-heading-bold">${improvementCampPackage.title} ${generateSaveTagHTML(improvementCampPackage)}</h4>
+                ${generateTagsHTML(improvementCampPackage)}
                 <div class="d-flex align-items-baseline gap-1">
-                    ${generateStaticPriceHTML(improvementCampPackage.price, undefined, improvementCampPackage.installmentPlan, improvementCampPackage.upfrontPayment, improvementCampPackage.lastSlot)}
+                    ${generateStaticPriceHTML(improvementCampPackage.price)}
                     <small>${improvementCampPackage.billingPeriod}</small>
                 </div>
             </div>
@@ -260,17 +269,15 @@ function populateStaticCoachingImmortalPlus() {
             <div>
                 <h4 class="inter-heading-bold">
                     Immortal Plus
-                    ${plusPackage.priceOff ?
-            `<span class="badge bg-danger ms-2">SAVE ${plusPackage.priceOff}</span>`
-            : ''}
+                    ${generateSaveTagHTML(plusPackage)}
                 </h4>
-                ${generateStaticPriceHTML(plusPackage.price, plusPackage.discountedPrice, plusPackage.installmentPlan, plusPackage.upfrontPayment, plusPackage.lastSlot)}
+                ${generateTagsHTML(plusPackage)}
+                ${generateStaticPriceHTML(plusPackage.price, plusPackage.discountedPrice)}
             </div>
 
             <ul class="inter-body-medium">
                 ${featuresList}
                 <div class="procedure">
-                <!-- Collapsible button with info icon -->
                 <button class="btn btn-link collapsible" data-bs-toggle="collapse" data-bs-target="#requirements" aria-expanded="false" aria-controls="requirements">
                     <i class="fas fa-info-circle"></i> Requirements
                 </button>
@@ -279,9 +286,6 @@ function populateStaticCoachingImmortalPlus() {
                 </ul>
             </div>
             </ul>
-
-            
-
             <a href="https://forms.gle/hvKt8N4WvEE1pvF27" target="_blank" class="text-decoration-none">
                 <div class="coaching-card__button-container">
                     <button class="btn-custom">${plusPackage.buttonLabel}</button>
@@ -291,7 +295,6 @@ function populateStaticCoachingImmortalPlus() {
     `;
 }
 
-// Function to populate the mini packages
 function populateStaticCoachingMini() {
     const miniColumn = document.getElementById('static-coaching-mini-basic');
     if (!miniColumn) return;
@@ -303,6 +306,8 @@ function populateStaticCoachingMini() {
         <h6 class="entry-tag">${miniPackage.tag}</h6>
         <div class="coaching-card">
             <div>
+                ${generateSaveTagHTML(miniPackage)}
+                ${generateTagsHTML(miniPackage)}
                 <h4 class="inter-heading-bold">Basic</h4>
                 <div class="coaching-card__price space-grotesk-notice">
                     <div class="mb-3">
@@ -349,9 +354,8 @@ function initTooltips() {
         bootstrap.Tooltip.getOrCreateInstance(el);
     });
 }
-// Load all packages
+
 function loadCoachingPackages() {
-    // populateCoachingMini();
     populateStaticCoachingEntry();
     populateStaticCoachingBasic();
     populateStaticCoachingPro();
@@ -360,7 +364,6 @@ function loadCoachingPackages() {
     populateStaticCoachingMonthly();
     populateStaticDota2ImprovementCamp();
     initTooltips();
-    // populateCoachingImmortalPlus();
 }
 
 document.addEventListener('DOMContentLoaded', loadCoachingPackages);
