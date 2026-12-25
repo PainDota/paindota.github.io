@@ -71,7 +71,7 @@ const basicPackage = {
     buttonLabel: 'Avail Basic',
     installmentPlan: false,
     upfrontPayment: false,
-    lastSlot: false,
+    lastSlot: true,
     newPlan: false,
 };
 
@@ -91,7 +91,7 @@ const proPackage = {
     buttonLabel: 'Avail Pro',
     installmentPlan: false,
     upfrontPayment: false,
-    lastSlot: false,
+    lastSlot: true,
     newPlan: false,
 };
 
@@ -111,7 +111,7 @@ const immortalPackage = {
     buttonLabel: 'Enter MMR to Unlock',
     installmentPlan: true,
     upfrontPayment: true,
-    lastSlot: true,
+    lastSlot: false,
     newPlan: false,
 };
 
