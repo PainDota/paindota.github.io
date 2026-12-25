@@ -60,6 +60,8 @@ const entryPackage = {
 const basicPackage = {
     tag: 'Best For Starting Out',
     price: '$480',
+    discountedPrice: '$420',
+    priceOff: '$60',
     features: [
         { text: '6x 1 Hour Sessions', href: EXCLUSIVES + '' },
         { text: 'Discord Messaging', href: EXCLUSIVES + '#discord-messaging' },
@@ -74,8 +76,10 @@ const basicPackage = {
 };
 
 const proPackage = {
-    tag: 'Most Popular',
+    tag: 'Value Pack',
     price: '$750',
+    discountedPrice: '$600',
+    priceOff: '$150',
     features: [
         { text: '10x 1 Hour Sessions', href: EXCLUSIVES + '' },
         { text: 'Discord Messaging', href: EXCLUSIVES + '#discord-messaging' },
@@ -92,10 +96,10 @@ const proPackage = {
 };
 
 const immortalPackage = {
-    tag: 'Unlimited Coaching Till Immortal',
+    tag: 'Most Popular',
     price: '$2800',
-    discountedPrice: '$2000',
-    priceOff: '$800',
+    discountedPrice: '$1800',
+    priceOff: '$1000',
     features: [
         { text: 'Unlimited 1 Hour Sessions', href: EXCLUSIVES + '' },
         { text: 'Immortal Guarantee', href: EXCLUSIVES + '#leaderboard-guarantee' },
@@ -114,8 +118,8 @@ const immortalPackage = {
 const tenKPackage = {
     tag: 'Unlimited Coaching until Leaderboards',
     price: '$5300',
-    // discountedPrice: '$4800',
-    // priceOff: '$500',
+    discountedPrice: '$4000',
+    priceOff: '$1300',
     features: [
         { text: 'Unlimited 1 Hour Sessions', href: EXCLUSIVES + '' },
         { text: 'Leaderboard Guarantee', href: EXCLUSIVES + '#leaderboard-guarantee' },
@@ -127,7 +131,7 @@ const tenKPackage = {
     buttonLabel: 'Enter MMR to Unlock',
     installmentPlan: true,
     upfrontPayment: true,
-    lastSlot: false,
+    lastSlot: true,
     newPlan: false,
 };
 
