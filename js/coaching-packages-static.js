@@ -247,7 +247,7 @@ function populateStaticDota2ImprovementCamp() {
             <ul class="inter-body-medium">
                 ${featuresList}
             </ul>
-            <a href="https://www.skool.com/d2improvementcamp" target="_blank" class="text-decoration-none">
+            <a href="https://www.skool.com/dota-2-improvement-camp-9753" target="_blank" class="text-decoration-none">
                 <div class="coaching-card__button-container">
                     <button class="btn-custom">${improvementCampPackage.buttonLabel}</button>
                 </div>
